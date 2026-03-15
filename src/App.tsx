@@ -14,28 +14,26 @@ const App = () => {
   const [mapLoaded, setMapLoaded] = useState(false);
   const [cssLoaded, setCssLoaded] = useState(false);
   
-  // 지도 인스턴스와 레이어 그룹을 관리하기 위한 Ref
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<any>(null);
   const layerGroupRef = useRef<any>(null);
 
-  // 네이버 지도 검색 링크 생성 함수
   const getNaverMapLink = (place: string) => {
     return `https://map.naver.com/v5/search/${encodeURIComponent(place)}`;
   };
 
-  // 3월 28일 ~ 31일 일정 데이터
+  // React 하위 객체 에러 방지를 위해 아이콘을 JSX(<Plane />)가 아닌 컴포넌트(Plane) 자체로 참조합니다.
   const itinerary = [
     {
       date: '3월 28일',
       title: '제주 입도 및 동부 이동',
       color: '#3b82f6',
       items: [
-        { time: '14:35', place: '제주국제공항', lat: 33.5113, lng: 126.4930, icon: <Plane size={14} /> },
-        { time: '16:00', place: '제주명품렌터카', lat: 33.4975, lng: 126.4735, icon: <MapPin size={14} /> },
-        { time: '16:30', place: '왕고모네국수', lat: 33.5350, lng: 126.6350, icon: <Utensils size={14} /> },
-        { time: '19:00', place: '더포그레이스리조트', lat: 33.4750, lng: 126.9230, icon: <Home size={14} /> },
-        { time: '20:00', place: '느랑 (저녁)', lat: 33.4513, lng: 126.9179, icon: <Utensils size={14} /> },
+        { time: '14:35', place: '제주국제공항', lat: 33.5113, lng: 126.4930, Icon: Plane },
+        { time: '16:00', place: '제주명품렌터카', lat: 33.4975, lng: 126.4735, Icon: MapPin },
+        { time: '16:30', place: '왕고모네국수', lat: 33.5350, lng: 126.6350, Icon: Utensils },
+        { time: '19:00', place: '더포그레이스리조트', lat: 33.4750, lng: 126.9230, Icon: Home },
+        { time: '20:00', place: '느랑 (저녁)', lat: 33.4513, lng: 126.9179, Icon: Utensils },
       ]
     },
     {
@@ -43,13 +41,13 @@ const App = () => {
       title: '성산/구좌 동부 탐방',
       color: '#10b981',
       items: [
-        { time: '09:00', place: '한국폴로클럽', lat: 33.4350, lng: 126.7845, icon: <Camera size={14} /> },
-        { time: '12:00', place: '맛나식당', lat: 33.4470, lng: 126.9150, icon: <Utensils size={14} /> },
-        { time: '14:00', place: '애니네 빈티지', lat: 33.5280, lng: 126.8830, icon: <Camera size={14} /> },
-        { time: '15:00', place: '마이피기팬트리', lat: 33.5230, lng: 126.8950, icon: <Camera size={14} /> },
-        { time: '16:00', place: '카페 (미정)', lat: 33.5250, lng: 126.8550, icon: <Coffee size={14} /> },
-        { time: '19:00', place: '귤이랑 저녁 (세화)', lat: 33.5240, lng: 126.8560, icon: <Utensils size={14} /> },
-        { time: '21:00', place: '더포그레이스리조트', lat: 33.4750, lng: 126.9230, icon: <Home size={14} /> },
+        { time: '09:00', place: '한국폴로클럽', lat: 33.4350, lng: 126.7845, Icon: Camera },
+        { time: '12:00', place: '맛나식당', lat: 33.4470, lng: 126.9150, Icon: Utensils },
+        { time: '14:00', place: '애니네 빈티지', lat: 33.5280, lng: 126.8830, Icon: Camera },
+        { time: '15:00', place: '마이피기팬트리', lat: 33.5230, lng: 126.8950, Icon: Camera },
+        { time: '16:00', place: '카페 (미정)', lat: 33.5250, lng: 126.8550, Icon: Coffee },
+        { time: '19:00', place: '귤이랑 저녁 (세화)', lat: 33.5240, lng: 126.8560, Icon: Utensils },
+        { time: '21:00', place: '더포그레이스리조트', lat: 33.4750, lng: 126.9230, Icon: Home },
       ]
     },
     {
@@ -57,11 +55,11 @@ const App = () => {
       title: '서남부 경유 및 금능 이동',
       color: '#f59e0b',
       items: [
-        { time: '11:00', place: '산방산유채꽃명소', lat: 33.2420, lng: 126.3120, icon: <Camera size={14} /> },
-        { time: '13:00', place: '상원가든', lat: 33.2250, lng: 126.2650, icon: <Utensils size={14} /> },
-        { time: '15:00', place: '위이 카페', lat: 33.2850, lng: 126.3350, icon: <Coffee size={14} /> },
-        { time: '19:00', place: '뼈대감 본점', lat: 33.4120, lng: 126.2650, icon: <Utensils size={14} /> },
-        { time: '21:00', place: '금능여관', lat: 33.3905, lng: 126.2285, icon: <Home size={14} /> },
+        { time: '11:00', place: '산방산유채꽃명소', lat: 33.2420, lng: 126.3120, Icon: Camera },
+        { time: '13:00', place: '상원가든', lat: 33.2250, lng: 126.2650, Icon: Utensils },
+        { time: '15:00', place: '위이 카페', lat: 33.2850, lng: 126.3350, Icon: Coffee },
+        { time: '19:00', place: '뼈대감 본점', lat: 33.4120, lng: 126.2650, Icon: Utensils },
+        { time: '21:00', place: '금능여관', lat: 33.3905, lng: 126.2285, Icon: Home },
       ]
     },
     {
@@ -69,15 +67,14 @@ const App = () => {
       title: '마지막 식사 및 복귀',
       color: '#ef4444',
       items: [
-        { time: '07:30', place: '금능여관 출발', lat: 33.3905, lng: 126.2285, icon: <Home size={14} /> },
-        { time: '08:30', place: '산지해장국 노형직영점', lat: 33.4842, lng: 126.4800, icon: <Utensils size={14} /> },
-        { time: '10:00', place: '제주명품렌터카', lat: 33.4975, lng: 126.4735, icon: <MapPin size={14} /> },
-        { time: '12:20', place: '제주국제공항', lat: 33.5113, lng: 126.4930, icon: <Plane size={14} /> },
+        { time: '07:30', place: '금능여관 출발', lat: 33.3905, lng: 126.2285, Icon: Home },
+        { time: '08:30', place: '산지해장국 노형직영점', lat: 33.4842, lng: 126.4800, Icon: Utensils },
+        { time: '10:00', place: '제주명품렌터카', lat: 33.4975, lng: 126.4735, Icon: MapPin },
+        { time: '12:20', place: '제주국제공항', lat: 33.5113, lng: 126.4930, Icon: Plane },
       ]
     }
   ];
 
-  // Tailwind와 Leaflet 라이브러리 동적 로드
   useEffect(() => {
     let isMounted = true;
     const loadDependencies = () => {
@@ -109,13 +106,17 @@ const App = () => {
     return () => { isMounted = false; };
   }, []);
 
-  // 지도 초기화
   useEffect(() => {
-    if (!mapLoaded || !cssLoaded || !mapRef.current) return;
+    const L = (window as any).L;
+    // L 객체가 완벽히 준비되지 않았다면 초기화를 보류합니다.
+    if (!mapLoaded || !cssLoaded || !mapRef.current || !L) return;
     if (mapInstanceRef.current) return;
 
-    const L = (window as any).L;
-    const map = L.map(mapRef.current, { zoomControl: false }).setView([33.38, 126.55], 10);
+    const map = L.map(mapRef.current, { 
+      zoomControl: false,
+      trackResize: true 
+    }).setView([33.38, 126.55], 10);
+    
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
       attribution: '&copy; CARTO',
       maxZoom: 18,
@@ -124,39 +125,59 @@ const App = () => {
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     layerGroupRef.current = L.layerGroup().addTo(map);
     mapInstanceRef.current = map;
+
+    setTimeout(() => {
+      map.invalidateSize();
+    }, 100);
+
+    return () => { 
+      if (mapInstanceRef.current) { 
+        mapInstanceRef.current.remove(); 
+        mapInstanceRef.current = null; 
+      } 
+    };
   }, [mapLoaded, cssLoaded]);
 
-  // 날짜 선택 시 마커 업데이트 및 카메라 이동
   useEffect(() => {
-    if (!mapLoaded || !mapInstanceRef.current || !layerGroupRef.current) return;
+    const L = (window as any).L;
+    // divIcon 에러 방지: L 객체가 완전히 로드되기 전에는 마커를 생성하지 않습니다.
+    if (!mapLoaded || !mapInstanceRef.current || !layerGroupRef.current || !L || !L.divIcon) return;
+    
     const layerGroup = layerGroupRef.current;
     layerGroup.clearLayers();
 
     const currentDay = itinerary[selectedDay];
     const points = currentDay.items.map(item => [item.lat, item.lng]);
 
-    // 이동 경로 선 그리기
     if (points.length > 1) {
-      (window as any).L.polyline(points, { 
+      L.polyline(points, { 
         color: currentDay.color, weight: 4, dashArray: '8, 8', opacity: 0.8 
       }).addTo(layerGroup);
     }
 
-    // 장소 마커 생성
     currentDay.items.forEach((item, idx) => {
       const iconHtml = `<div style="background-color: ${currentDay.color}; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; border: 3px solid white; box-shadow: 0 3px 6px rgba(0,0,0,0.3); transform: translate(-50%, -50%);">${idx + 1}</div>`;
-      const icon = (window as any).L.divIcon({ html: iconHtml, className: '', iconSize: [0, 0] });
-      (window as any).L.marker([item.lat, item.lng], { icon })
+      const icon = L.divIcon({ html: iconHtml, className: '', iconSize: [0, 0] });
+      L.marker([item.lat, item.lng], { icon })
         .bindTooltip(item.place, { permanent: true, direction: 'right', offset: [15, 0], className: 'custom-map-tooltip' })
         .addTo(layerGroup);
     });
 
-    // 지도 카메라를 마커들이 다 보이게 이동
     if (points.length > 0) {
       setTimeout(() => {
-        const bounds = (window as any).L.latLngBounds(points);
-        mapInstanceRef.current.flyToBounds(bounds, { padding: [50, 50], duration: 1.2, maxZoom: 14 });
-      }, 300);
+        const mapInst = mapInstanceRef.current;
+        if (!mapInst) return;
+
+        mapInst.invalidateSize(true);
+        const size = mapInst.getSize();
+
+        if (size.x > 0 && size.y > 0) {
+          const bounds = L.latLngBounds(points);
+          if (bounds.isValid()) {
+            mapInst.flyToBounds(bounds, { padding: [50, 50], duration: 1.2, maxZoom: 14 });
+          }
+        }
+      }, 400); 
     }
   }, [mapLoaded, selectedDay]);
 
@@ -168,11 +189,10 @@ const App = () => {
       <style>{`
         .custom-map-tooltip { background: rgba(255, 255, 255, 0.9); border: none; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); font-weight: 800; color: #1e293b; padding: 4px 8px; font-size: 12px; }
         .custom-map-tooltip::before { display: none; }
-        .leaflet-container { font-family: inherit; z-index: 10; }
+        .leaflet-container { font-family: inherit; z-index: 10; width: 100% !important; height: 100% !important; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
       `}</style>
 
-      {/* 헤더 부분 */}
       <header className="px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4 bg-white shadow-md z-20 shrink-0">
         <div className="flex items-center gap-3">
           <div className="bg-slate-900 p-2.5 rounded-xl text-white"><MapIcon size={20} /></div>
@@ -187,10 +207,9 @@ const App = () => {
         </div>
       </header>
 
-      {/* 메인 콘텐츠: 지도와 리스트 */}
       <main className="flex-1 flex flex-col md:flex-row overflow-hidden relative">
         <div className="w-full md:flex-[2] relative bg-slate-200 z-10 shrink-0" style={{ minHeight: '45vh' }}>
-          <div ref={mapRef} className="absolute inset-0 z-10" />
+          <div ref={mapRef} className="h-full w-full absolute inset-0" style={{ zIndex: 1 }} />
           <div className="absolute top-4 left-4 p-3 bg-white/90 backdrop-blur rounded-2xl shadow-lg border border-slate-100 z-[400] pointer-events-none">
             <h3 className="font-black text-slate-900 text-xs truncate">{currentDay.title}</h3>
           </div>
@@ -216,8 +235,10 @@ const App = () => {
                       <ExternalLink size={12} className="text-slate-300 group-hover:text-blue-500 transition-colors" />
                     </div>
                     <div className="flex items-center gap-4">
-                      <div className="p-3 bg-white rounded-xl shadow-sm text-slate-600 shrink-0">{item.icon}</div>
-                      <div>
+                      <div className="p-3 bg-white rounded-xl shadow-sm text-slate-600 shrink-0">
+                        <item.Icon size={14} />
+                      </div>
+                      <div className="overflow-hidden">
                         <h4 className="font-black text-sm md:text-base text-slate-800 mb-1 truncate group-hover:text-blue-600 transition-colors">{item.place}</h4>
                         <p className="text-[10px] text-slate-400 font-medium">네이버 지도로 확인</p>
                       </div>
@@ -242,15 +263,11 @@ const App = () => {
   );
 };
 
-// --- 화면에 실제로 그리는 코드 ---
-const container = document.getElementById('root');
-if (container) {
-  const root = createRoot(container);
-  root.render(
-    <React.StrictMode>
-      <App />
-    </React.StrictMode>
-  );
+// StackBlitz 및 Vercel 환경을 위한 렌더링 코드 추가
+const rootElement = document.getElementById('root');
+if (rootElement && !rootElement.hasChildNodes()) {
+  const root = createRoot(rootElement);
+  root.render(<App />);
 }
 
 export default App;
